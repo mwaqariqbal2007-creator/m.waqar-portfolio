@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Waqar Iqbal — Software Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0d0f14;
+      --bg-charcoal: #14171f;
+      --bg-card: rgba(20, 23, 31, 0.78);
+      --lamp-blue: #9cc4ff;
+      --lamp-amber: #fbbf24;
+      --tag-color: rgba(168, 179, 198, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f3f5f8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .font-code {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Subtle film grain overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Decorative HTML tags motif */
+    .html-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--tag-color);
+      user-select: none;
+      transition: color 0.5s ease;
+    }
+
+    body.lamp-on .html-tag {
+      color: rgba(186, 212, 255, 0.48);
+    }
+
+    /* 3D Extruded Hero Name Accent */
+    .hero-name-accent {
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+      text-shadow:
+        -3px 2px 0px rgba(251, 191, 36, 0.45),
+        -5px 4px 14px rgba(245, 158, 11, 0.25);
+      transition: text-shadow 0.65s ease;
+    }
+
+    body.lamp-on .hero-name-accent {
+      text-shadow:
+        -3px 2px 0px rgba(164, 198, 250, 0.82),
+        -6px 5px 22px rgba(140, 188, 255, 0.48);
+    }
+
+    /* Streetlamp state transitions (Moonlight Blue when ON, Warm Amber when OFF/Dimmed) */
+    .lamp-moonlight-layer {
+      opacity: 0;
+      transform: scale(0.95);
+      transform-origin: 81.5% 32%;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.lamp-on .lamp-moonlight-layer {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .lamp-amber-layer {
+      opacity: 0.55;
+      transform: scale(0.98);
+      transform-origin: 81.5% 32%;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.lamp-on .lamp-amber-layer {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .lamp-glass-core {
+      fill: #fbbf24;
+      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.75));
+      transition: fill 0.6s ease, filter 0.6s ease;
+    }
+
+    body.lamp-on .lamp-glass-core {
+      fill: #f4f9ff;
+      filter: drop-shadow(0 0 18px #9bc5ff) drop-shadow(0 0 42px #6ba5ff);
+    }
+
+    .mountain-lit-highlight {
+      opacity: 0.14;
+      transition: opacity 0.85s ease;
+    }
+
+    body.lamp-on .mountain-lit-highlight {
+      opacity: 0.82;
+    }
+
+    /* Ambient aura across lower sections */
+    .section-ambient-aura {
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+
+    body.lamp-on .section-ambient-aura {
+      opacity: 1;
+    }
+
+    /* Sharp 2px geometric obsidian cards */
+    .obsidian-card {
+      background: linear-gradient(145deg, rgba(22, 26, 35, 0.86), rgba(13, 15, 20, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 2px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .obsidian-card:hover {
+      border-color: rgba(251, 191, 36, 0.32);
+      box-shadow: 0 18px 45px -15px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(251, 191, 36, 0.14);
+      transform: translateY(-2px);
+    }
+
+    body.lamp-on .obsidian-card {
+      border-color: rgba(165, 200, 255, 0.13);
+    }
+
+    body.lamp-on .obsidian-card:hover {
+      border-color: rgba(165, 200, 255, 0.38);
+      box-shadow: 0 18px 45px -15px rgba(0, 0, 0, 0.85), 0 0 28px -10px rgba(156, 196, 255, 0.18);
+    }
+
+    /* Sharp rectangular CTA button matching screenshot */
+    .btn-sharp {
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 2px;
+      letter-spacing: 0.18em;
+      transition: all 0.3s ease;
+    }
+
+    .btn-sharp:hover {
+      background-color: #ffffff;
+      color: #0d0f14;
+      box-shadow: 0 0 24px rgba(173, 206, 255, 0.42);
+    }
+
+    /* Raven gentle glide animations */
+    @keyframes floatRaven {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(-6px, -5px) rotate(-1.2deg); }
+    }
+
+    @keyframes floatRavenSlow {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(5px, -4px) rotate(1deg); }
+    }
+
+    .raven-1 {
+      animation: floatRaven 7s ease-in-out infinite;
+    }
+
+    .raven-2 {
+      animation: floatRavenSlow 8.5s ease-in-out infinite;
+    }
+
+    /* Scroll line pulse */
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.85; }
+      50% { transform: scaleY(0.65); opacity: 0.4; }
+    }
+
+    .scroll-indicator-line {
+      transform-origin: top;
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+
+    /* ========================================================= */
+    /* 1. TOP SCROLL PROGRESS BAR                                */
+    /* ========================================================= */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.78);
+      transition: background 0.55s ease, box-shadow 0.55s ease;
+    }
+
+    body.lamp-on .scroll-progress-bar {
+      background: linear-gradient(90deg, #60a5fa, #dbeafe);
+      box-shadow: 0 0 14px rgba(147, 197, 253, 0.88);
+    }
+
+    /* ========================================================= */
+    /* 2. FLOATING MOVE-TO-UP / BACK-TO-TOP BUTTON               */
+    /* ========================================================= */
+    .move-to-top-btn {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 45;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(13, 15, 20, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f3f5f8;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .move-to-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .move-to-top-btn:hover {
+      border-color: rgba(251, 191, 36, 0.82);
+      background: rgba(24, 21, 14, 0.95);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+    }
+
+    body.lamp-on .move-to-top-btn:hover {
+      border-color: rgba(147, 197, 253, 0.85);
+      background: rgba(15, 22, 34, 0.95);
+      box-shadow: 0 0 24px rgba(147, 197, 253, 0.38);
+    }
+
+    /* ========================================================= */
+    /* 3. COMPACT CIRCULAR PROFILE AVATAR & ORBITING SKILLS RING */
+    /* ========================================================= */
+    @keyframes orbitClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitCounterClockwise {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .profile-orbit-wrapper {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .profile-orbit-wrapper {
+        width: 176px;
+        height: 176px;
+      }
+    }
+
+    .profile-orbit-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1px dashed rgba(251, 191, 36, 0.36);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.14), inset 0 0 22px rgba(251, 191, 36, 0.08);
+      animation: orbitClockwise 24s linear infinite;
+      transition: border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    body.lamp-on .profile-orbit-track {
+      border-color: rgba(147, 197, 253, 0.42);
+      box-shadow: 0 0 32px rgba(147, 197, 253, 0.2), inset 0 0 24px rgba(147, 197, 253, 0.1);
+    }
+
+    .profile-orbit-wrapper:hover .profile-orbit-track,
+    .profile-orbit-wrapper:hover .orbit-badge-upright {
+      animation-play-state: paused;
+    }
+
+    .orbit-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: rotate(var(--angle)) translate(76px) rotate(calc(-1 * var(--angle)));
+    }
+
+    @media (min-width: 640px) {
+      .orbit-node {
+        transform: rotate(var(--angle)) translate(85px) rotate(calc(-1 * var(--angle)));
+      }
+    }
+
+    .orbit-badge-upright {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      animation: orbitCounterClockwise 24s linear infinite;
+      margin-left: -21px;
+      margin-top: -11px;
+      width: 42px;
+      height: 22px;
+      border-radius: 9999px;
+      background: rgba(13, 15, 20, 0.94);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+      font-family: 'Fira Code', monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), 0 0 10px rgba(251, 191, 36, 0.22);
+      transition: border-color 0.6s ease, color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    body.lamp-on .orbit-badge-upright {
+      border-color: rgba(147, 197, 253, 0.55);
+      color: #dbeafe;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), 0 0 12px rgba(147, 197, 253, 0.28);
+    }
+
+    .profile-avatar-core {
+      position: relative;
+      z-index: 10;
+      width: 82px;
+      height: 82px;
+      border-radius: 9999px;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.8), rgba(20, 23, 31, 0.95));
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.3);
+      transition: background 0.6s ease, box-shadow 0.6s ease, transform 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .profile-avatar-core {
+        width: 92px;
+        height: 92px;
+      }
+    }
+
+    body.lamp-on .profile-avatar-core {
+      background: linear-gradient(135deg, rgba(147, 197, 253, 0.9), rgba(20, 23, 31, 0.95));
+      box-shadow: 0 0 28px rgba(147, 197, 253, 0.36);
+    }
+
+    .profile-avatar-core:hover {
+      transform: scale(1.04);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272d3a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3e485c;
+    }
+
+    /* Print styles for Resume & Certificate modals */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      body.printing-resume #resumePrintable,
+      body.printing-resume #resumePrintable *,
+      body.printing-cert #certificatePrintable,
+      body.printing-cert #certificatePrintable * {
+        visibility: visible;
+      }
+      body.printing-resume #resumePrintable,
+      body.printing-cert #certificatePrintable {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #111317 !important;
+        padding: 1.5rem !important;
+        overflow: visible !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body class="lamp-on antialiased selection:bg-blue-300/20 selection:text-blue-100">
+
+  <!-- 1. TOP SCROLL PROGRESS BAR -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Subtle atmospheric grain overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification (Zero alert() usage) -->
+  <div id="toastNotification" class="fixed bottom-20 right-7 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-[#161a23] border border-blue-300/35 rounded-[2px] text-slate-100 px-4 py-3 shadow-2xl flex items-center gap-3 text-xs tracking-wide">
+      <span class="w-2 h-2 rounded-full bg-blue-300 shadow-[0_0_10px_#93c5fd]"></span>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- 2. FLOATING MOVE-TO-UP / BACK-TO-TOP BUTTON WITH LIVE PERCENTAGE -->
+  <button
+    id="moveToTopBtn"
+    type="button"
+    aria-label="Move to Top"
+    title="Move to Top"
+    class="move-to-top-btn group px-3.5 py-2.5 flex items-center gap-2.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-300/60 shadow-2xl"
+  >
+    <span class="font-code text-[10px] tracking-[0.16em] text-slate-300 group-hover:text-white transition-colors">
+      &lt;UP&gt; <span id="scrollPercentBadge" class="text-blue-200">0%</span>
+    </span>
+    <svg class="w-3.5 h-3.5 text-slate-200 group-hover:text-white group-hover:-translate-y-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR (Matching Reference Screenshot Layout) -->
+  <!-- ========================================================= -->
+  <header id="topNavbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-6 sm:px-12 lg:px-16 py-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Top-Left Brush-Stroke 'W' Monogram Logo -->
+      <a href="#home" aria-label="Muhammad Waqar Iqbal Home" class="group flex items-center gap-3 focus:outline-none">
+        <svg class="w-11 h-11 sm:w-12 sm:h-12 text-white transition-transform duration-300 group-hover:scale-105" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="brushTexture" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <linearGradient id="brushGrad" x1="12" y1="16" x2="68" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="65%" stop-color="#E2E8F0" />
+              <stop offset="100%" stop-color="#94A3B8" />
+            </linearGradient>
+          </defs>
+          <g filter="url(#brushTexture)">
+            <path d="M12 18C15 31 19 49 23 61C24.5 64.5 27.5 63.5 29.2 59.5C33.5 49.5 37.5 38.5 40.5 31.5C43.5 39.5 47.2 51 51.2 60.5C52.8 64 55.5 63.5 57.2 59.2C61.5 47.5 65.5 31 69 17.5" stroke="url(#brushGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 21C16.8 33 20.5 48 23.5 58" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M55.5 57C59.2 46 63.2 31 66.8 19" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+        </svg>
+      </a>
+      <!-- Center Minimal Uppercase Navigation Links (Exact Reference Order + Education/Skills/Certificates) -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 lg:gap-9 text-[11px] font-medium tracking-[0.22em] text-slate-300">
+        <a href="#home" class="nav-link hover:text-white transition-colors py-1">HOME</a>
+        <a href="#who" class="nav-link hover:text-white transition-colors py-1">WHO</a>
+        <a href="#education" class="nav-link hover:text-white transition-colors py-1">EDUCATION</a>
+        <a href="#skills" class="nav-link hover:text-white transition-colors py-1">SKILLS</a>
+        <a href="#work" class="nav-link hover:text-white transition-colors py-1">WORK</a>
+        <a href="#blog" class="nav-link hover:text-white transition-colors py-1">BLOG</a>
+        <a href="#credentials" class="nav-link hover:text-white transition-colors py-1">CERTIFICATES</a>
+      </nav>
+
+      <!-- Top-Right RESUME Trigger & Mobile Menu Button -->
+      <div class="flex items-center gap-4">
+        <button id="openResumeBtn" type="button" class="text-[11px] font-medium tracking-[0.22em] text-slate-200 hover:text-white border-b border-transparent hover:border-blue-300/70 pb-0.5 transition-all cursor-pointer">
+          RESUME
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 text-slate-200 hover:text-white focus:outline-none cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden mt-4 bg-[#14171f]/95 backdrop-blur-md border border-white/10 rounded-[2px] px-6 py-5">
+      <div class="flex flex-col gap-3.5 text-xs tracking-[0.22em] text-slate-300">
+        <a href="#home" class="mobile-nav-link hover:text-white py-1">HOME</a>
+        <a href="#who" class="mobile-nav-link hover:text-white py-1">WHO</a>
+        <a href="#education" class="mobile-nav-link hover:text-white py-1">EDUCATION</a>
+        <a href="#skills" class="mobile-nav-link hover:text-white py-1">SKILLS</a>
+        <a href="#work" class="mobile-nav-link hover:text-white py-1">WORK</a>
+        <a href="#blog" class="mobile-nav-link hover:text-white py-1">BLOG</a>
+        <a href="#credentials" class="mobile-nav-link hover:text-white py-1">CERTIFICATES</a>
+        <a href="#contact" class="mobile-nav-link hover:text-white py-1">CONTACT</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- HERO SECTION WITH NOCTURNAL MOUNTAIN & STREETLAMP SCENE   -->
+  <!-- ========================================================= -->
+  <section id="home" class="relative min-h-screen w-full flex items-center overflow-hidden bg-[#0d0f14]">
+    
+    <!-- FULL-VIEWPORT ATMOSPHERIC MOUNTAIN, RAVENS & STREETLAMP ARTWORK -->
+    <div class="absolute inset-0 z-0 select-none overflow-hidden">
+      <svg class="w-full h-full object-cover pointer-events-none" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#12151c" />
+            <stop offset="48%" stop-color="#171b23" />
+            <stop offset="100%" stop-color="#0d0f14" />
+          </linearGradient>
+
+          <!-- Moonlight Blue Streetlamp Beam (Lamp ON) -->
+          <radialGradient id="lampMoonAmbient" cx="81.5%" cy="32%" r="48%">
+            <stop offset="0%" stop-color="#b9d7ff" stop-opacity="0.6" />
+            <stop offset="20%" stop-color="#7eb2ff" stop-opacity="0.25" />
+            <stop offset="50%" stop-color="#3b5a8c" stop-opacity="0.09" />
+            <stop offset="100%" stop-color="#0d0f14" stop-opacity="0" />
+          </radialGradient>
+
+          <radialGradient id="lampMoonCone" cx="81.5%" cy="33%" r="42%">
+            <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.46" />
+            <stop offset="45%" stop-color="#93c5fd" stop-opacity="0.13" />
+            <stop offset="100%" stop-color="#0d0f14" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Warm Amber Streetlamp Beam (Lamp OFF / Low Lantern Mode) -->
+          <radialGradient id="lampAmberAmbient" cx="81.5%" cy="32%" r="36%">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34" />
+            <stop offset="35%" stop-color="#d97706" stop-opacity="0.11" />
+            <stop offset="100%" stop-color="#0d0f14" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="farMountainGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1f242e" />
+            <stop offset="100%" stop-color="#0f1116" />
+          </linearGradient>
+
+          <linearGradient id="mainPeakGrad" x1="0.8" y1="0.1" x2="0.2" y2="0.95">
+            <stop offset="0%" stop-color="#272e3b" />
+            <stop offset="45%" stop-color="#171b22" />
+            <stop offset="100%" stop-color="#0d0f14" />
+          </linearGradient>
+
+          <linearGradient id="peakMoonlight" x1="1" y1="0" x2="0.3" y2="0.8">
+            <stop offset="0%" stop-color="#9ec2f5" stop-opacity="0.56" />
+            <stop offset="55%" stop-color="#526685" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#161a21" stop-opacity="0" />
+          </linearGradient>
+
+          <linearGradient id="bottomMist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d0f14" stop-opacity="0" />
+            <stop offset="72%" stop-color="#0d0f14" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#0d0f14" stop-opacity="1" />
+          </linearGradient>
+        </defs>
+
+        <!-- Sky Base -->
+        <rect width="1600" height="900" fill="url(#nightSky)" />
+
+        <!-- Subtle faint stars -->
+        <g fill="#cbd5e1" opacity="0.24">
+          <circle cx="240" cy="110" r="1.1" />
+          <circle cx="410" cy="85" r="0.9" />
+          <circle cx="590" cy="145" r="1.2" />
+          <circle cx="760" cy="70" r="1" />
+          <circle cx="940" cy="120" r="1.3" />
+          <circle cx="1110" cy="90" r="0.9" />
+          <circle cx="1430" cy="135" r="1.1" />
+          <circle cx="175" cy="210" r="0.8" />
+          <circle cx="885" cy="195" r="0.9" />
+        </g>
+
+        <!-- Distant Mountain Range Silhouette -->
+        <path d="M-40 520 L140 390 L290 455 L460 340 L630 430 L810 315 L960 395 L1170 215 L1390 365 L1640 280 L1640 900 L-40 900 Z" fill="url(#farMountainGrad)" />
+
+        <!-- Dramatic Jagged Main Peak -->
+        <path d="M470 900 L790 520 L955 375 L1085 265 L1168 188 L1245 245 L1365 340 L1520 450 L1630 510 L1630 900 Z" fill="url(#mainPeakGrad)" />
+
+        <!-- Left Mountain Ridge & Alpine Snow Streaks -->
+        <path d="M-40 460 L120 405 L270 480 L430 410 L620 535 L840 675 L1050 900 L-40 900 Z" fill="#12151a" />
+        <path d="M120 405 L185 455 L155 470 L235 535 L190 545 L280 615 L110 560 L65 495 Z" fill="#2a313d" opacity="0.55" />
+        <path d="M430 410 L495 468 L465 480 L555 555 L485 550 L410 475 Z" fill="#272e3a" opacity="0.48" />
+
+        <!-- Illuminated Rocky Facets on the Main Peak -->
+        <g class="mountain-lit-highlight">
+          <path d="M1168 188 L1215 265 L1185 290 L1248 360 L1195 385 L1270 465 L1145 430 L1125 335 L1085 265 Z" fill="url(#peakMoonlight)" />
+          <path d="M1085 265 L1122 335 L1065 370 L1020 420 L955 375 Z" fill="#3b4961" opacity="0.45" />
+          <path d="M1245 245 L1335 335 L1295 360 L1385 435 L1270 410 Z" fill="#465875" opacity="0.38" />
+        </g>
+
+        <!-- Deep Pine Forest & Dark Valley Slope -->
+        <path d="M-20 670 Q 320 610, 690 710 T 1620 640 L 1620 900 L -20 900 Z" fill="#0b0d11" />
+
+        <!-- Warm Amber Glow Layer (Visible when Moonlight is toggled OFF) -->
+        <g class="lamp-amber-layer">
+          <circle cx="1305" cy="292" r="320" fill="url(#lampAmberAmbient)" />
+        </g>
+
+        <!-- Volumetric Moonlight Streetlamp Light Halo & Cone (Visible when Lamp is ON) -->
+        <g class="lamp-moonlight-layer">
+          <circle cx="1305" cy="292" r="460" fill="url(#lampMoonAmbient)" />
+          <polygon points="1305,280 1010,790 1560,790" fill="url(#lampMoonCone)" />
+          <g fill="#dbeafe" opacity="0.65">
+            <circle cx="1265" cy="275" r="1.6" />
+            <circle cx="1342" cy="260" r="1.4" />
+            <circle cx="1285" cy="335" r="1.2" />
+            <circle cx="1335" cy="348" r="1.8" />
+            <circle cx="1240" cy="312" r="1.1" />
+            <circle cx="1365" cy="305" r="1.3" />
+          </g>
+        </g>
+
+        <!-- Two Ravens / Crows in Mid-Flight -->
+        <g class="raven-1" transform="translate(1010, 505)">
+          <path d="M88 45 C72 22, 42 6, 8 2 C22 18, 35 28, 48 36 C32 35, 16 38, 2 45 C22 49, 40 50, 56 48 C48 58, 42 70, 40 82 C54 73, 66 62, 74 52 C84 58, 96 68, 106 82 C108 68, 105 55, 98 46 C112 42, 128 36, 146 25 C128 24, 112 28, 98 35 C104 22, 108 10, 108 0 C98 14, 92 28, 88 45 Z" fill="#232832" stroke="#363f4f" stroke-width="0.8" />
+          <path d="M18 10 L46 33 M14 23 L45 38 M12 37 L46 43 M106 10 L93 38 M122 18 L96 40" stroke="#475369" stroke-width="1" opacity="0.65" />
+        </g>
+
+        <g class="raven-2" transform="translate(992, 628) scale(0.68)">
+          <path d="M88 45 C72 22, 42 6, 8 2 C22 18, 35 28, 48 36 C32 35, 16 38, 2 45 C22 49, 40 50, 56 48 C48 58, 42 70, 40 82 C54 73, 66 62, 74 52 C84 58, 96 68, 106 82 C108 68, 105 55, 98 46 C112 42, 128 36, 146 25 C128 24, 112 28, 98 35 C104 22, 108 10, 108 0 C98 14, 92 28, 88 45 Z" fill="#1d2129" stroke="#323a48" stroke-width="0.9" />
+        </g>
+
+        <!-- Bare Silhouetted Winter Tree Branches on Far Right Edge -->
+        <g stroke="#090a0d" stroke-linecap="round" fill="none">
+          <path d="M1615 480 C1560 410, 1515 330, 1485 230" stroke-width="9" />
+          <path d="M1545 380 C1490 345, 1445 320, 1395 275" stroke-width="4.5" />
+          <path d="M1505 295 C1465 250, 1440 205, 1418 150" stroke-width="3.5" />
+          <path d="M1565 415 C1525 412, 1480 420, 1438 405" stroke-width="3" />
+          <path d="M1455 322 C1425 325, 1398 338, 1372 332" stroke-width="2" />
+          <path d="M1475 245 C1440 232, 1412 225, 1385 205" stroke-width="2" />
+          <path d="M1518 210 C1505 160, 1495 115, 1475 75" stroke-width="3" />
+          <path d="M1580 340 C1555 280, 1545 215, 1552 145" stroke-width="4" />
+        </g>
+
+        <!-- Vintage Victorian Streetlamp on the Right (Clickable Lantern) -->
+        <g id="streetlampStructure" class="pointer-events-auto cursor-pointer" role="button" tabindex="0" aria-label="Toggle Streetlamp Light">
+          <rect x="1300" y="348" width="10" height="552" fill="#0d0f13" />
+          <rect x="1301" y="348" width="2.5" height="552" fill="#2d3646" opacity="0.55" />
+          <rect x="1282" y="358" width="46" height="4" rx="2" fill="#151820" />
+          <path d="M1292 348 L1318 348 L1313 366 L1297 366 Z" fill="#111318" />
+          <ellipse cx="1305" cy="435" rx="9" ry="5" fill="#151820" />
+          <polygon points="1286,338 1324,338 1317,349 1293,349" fill="#0d0f13" />
+          <polygon class="lamp-glass-core" points="1276,274 1334,274 1322,338 1288,338" />
+          <line x1="1276" y1="274" x2="1288" y2="338" stroke="#0b0d10" stroke-width="3.5" />
+          <line x1="1334" y1="274" x2="1322" y2="338" stroke="#0b0d10" stroke-width="3.5" />
+          <line x1="1296" y1="274" x2="1300" y2="338" stroke="#0b0d10" stroke-width="2.5" />
+          <line x1="1314" y1="274" x2="1310" y2="338" stroke="#0b0d10" stroke-width="2.5" />
+          <polygon points="1270,274 1340,274 1324,254 1286,254" fill="#0b0d10" />
+          <polygon points="1286,254 1324,254 1305,236" fill="#13161d" />
+          <line x1="1305" y1="220" x2="1305" y2="238" stroke="#0b0d10" stroke-width="3" />
+          <circle cx="1305" cy="228" r="3.5" fill="#181c24" />
+          <rect x="1255" y="215" width="100" height="165" fill="transparent" />
+        </g>
+
+        <!-- Foreground Wild Grass Silhouettes -->
+        <g stroke="#1b2029" stroke-width="1.4" fill="none" opacity="0.85">
+          <path d="M1220 900 Q1210 830 1185 785" />
+          <path d="M1238 900 Q1242 820 1260 770" />
+          <path d="M1255 900 Q1250 835 1235 795" />
+          <path d="M1280 900 Q1272 815 1252 760" />
+          <path d="M1325 900 Q1338 810 1362 755" />
+          <path d="M1345 900 Q1352 825 1378 780" />
+          <path d="M1370 900 Q1362 815 1345 768" />
+          <path d="M1395 900 Q1412 805 1442 750" />
+          <path d="M1425 900 Q1435 820 1465 772" />
+          <path d="M1460 900 Q1450 810 1425 758" />
+          <path d="M1495 900 Q1515 800 1545 745" />
+          <path d="M1530 900 Q1522 820 1502 770" />
+          <path d="M1565 900 Q1580 815 1598 765" />
+        </g>
+
+        <!-- Bottom Gradient Transition -->
+        <rect y="640" width="1600" height="260" fill="url(#bottomMist)" />
+      </svg>
+    </div>
+
+    <!-- INTERACTIVE "turn on the lamp!" / "turn off the lamp!" SWITCH + CURVED ARROW -->
+    <div class="absolute z-30 pointer-events-auto right-[12%] sm:right-[21%] lg:right-[23.5%] top-[22%] sm:top-[27%] flex flex-col items-center select-none">
+      <span id="lampStatusLabel" class="text-[11px] sm:text-xs font-medium tracking-wider text-slate-200/90 mb-2 drop-shadow">
+        turn off the lamp!
+      </span>
+
+      <button
+        id="lampToggleBtn"
+        type="button"
+        role="switch"
+        aria-checked="true"
+        aria-label="Toggle Streetlamp Light"
+        class="relative w-12 h-6 rounded-full bg-slate-700/80 border border-white/25 p-0.5 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-300/60 cursor-pointer pointer-events-auto shadow-lg"
+      >
+        <span
+          id="lampToggleKnob"
+          class="block w-[18px] h-[18px] rounded-full bg-blue-100 shadow-[0_0_12px_#93c5fd] transform translate-x-6 transition-transform duration-300 pointer-events-none"
+        ></span>
+      </button>
+
+      <svg class="w-20 h-12 sm:w-24 sm:h-14 text-slate-300/75 mt-1 ml-10 pointer-events-none" viewBox="0 0 110 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 6 C 24 38, 64 46, 98 28" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+        <path d="M90 24 L 100 27.5 L 94 36.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <!-- HERO FOREGROUND TYPOGRAPHY & DECORATIVE HTML TAGS -->
+    <div class="relative z-20 max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16 pt-24 pb-20 pointer-events-none">
+      <div class="max-w-2xl pointer-events-auto">
+        <div class="space-y-1 mb-4">
+          <div class="html-tag">&lt;HTML&gt;</div>
+          <div class="html-tag pl-4">&lt;BODY&gt;</div>
+        </div>
+
+        <!-- COMPACT CIRCULAR PROFILE PICTURE + 360-DEGREE ROTATING SKILLS ORBIT -->
+        <div class="pl-4 sm:pl-6 mb-5 flex flex-wrap items-center gap-5 sm:gap-7">
+          <div class="profile-orbit-wrapper" title="Muhammad Waqar Iqbal — Rotating Skills Orbit">
+            <!-- Rotating Orbital Ring with Counter-Rotating Upright Skill Badges -->
+            <div class="profile-orbit-track" aria-hidden="true">
+              <div class="orbit-node" style="--angle: 0deg;">
+                <span class="orbit-badge-upright">Python</span>
+              </div>
+              <div class="orbit-node" style="--angle: 60deg;">
+                <span class="orbit-badge-upright">JS</span>
+              </div>
+              <div class="orbit-node" style="--angle: 120deg;">
+                <span class="orbit-badge-upright">PHP</span>
+              </div>
+              <div class="orbit-node" style="--angle: 180deg;">
+                <span class="orbit-badge-upright">HTML</span>
+              </div>
+              <div class="orbit-node" style="--angle: 240deg;">
+                <span class="orbit-badge-upright">CSS</span>
+              </div>
+              <div class="orbit-node" style="--angle: 300deg;">
+                <span class="orbit-badge-upright">Git</span>
+              </div>
+            </div>
+
+            <!-- Circular Profile Photo Core (Auto-loads assets/profile.jpg with MW Monogram Fallback + Camera Preview Upload) -->
+            <div class="profile-avatar-core group">
+              <div class="relative w-full h-full rounded-full overflow-hidden bg-[#12161f] flex items-center justify-center">
+                <img
+                  id="heroProfileImg"
+                  src="assets/profile.jpg"
+                  alt="Muhammad Waqar Iqbal"
+                  class="hidden w-full h-full object-cover"
+                />
+                <div id="heroProfileFallback" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1b2230] via-[#131720] to-[#0b0d12] select-none">
+                  <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">MW</span>
+                  <span class="font-code text-[8px] tracking-[0.18em] text-blue-300/80 uppercase mt-0.5">DEV</span>
+                </div>
+              </div>
+
+              <!-- Subtle Camera Trigger Button to Preview/Upload Your Profile Photo -->
+              <label
+                for="profilePhotoInput"
+                title="Upload or Preview Profile Picture"
+                aria-label="Upload or Preview Profile Picture"
+                class="absolute -bottom-0.5 -right-0.5 z-20 w-7 h-7 rounded-full bg-[#14171f] border border-white/25 hover:border-blue-300 text-slate-200 hover:text-white flex items-center justify-center shadow-lg cursor-pointer transition-all hover:scale-110"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                </svg>
+              </label>
+              <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Compact Status & Tagline Next to Orbiting Avatar -->
+          <div class="space-y-1.5">
+            <div class="html-tag">&lt;AVATAR status="active"&gt;</div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/[0.04] border border-white/10 rounded-[2px]">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+              <span class="font-code text-[11px] tracking-wider text-slate-200">Muhammad Waqar Iqbal</span>
+            </div>
+            <p class="font-code text-[11px] text-slate-400">
+              Click camera icon to preview photo &bull; Hover ring to pause
+            </p>
+          </div>
+        </div>
+
+        <div class="html-tag pl-4 mb-2">&lt;H1&gt;</div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.07] tracking-tight text-white pl-6 sm:pl-8">
+          <span class="block">Hi!</span>
+          <span class="block mt-1">
+            I’m <span class="hero-name-accent">Waqar</span>,
+          </span>
+          <span class="block mt-1">software developer</span>
+        </h1>
+
+        <div class="html-tag text-right pr-4 sm:pr-14 mt-2">&lt;/H1&gt;</div>
+
+        <div class="mt-4 pl-6 sm:pl-8 max-w-md">
+          <div class="html-tag mb-1">&lt;P&gt;</div>
+          <p class="text-slate-300/90 text-sm sm:text-base font-normal tracking-wide pl-3">
+            Software Developer &bull; BS Computer Science Student
+          </p>
+          <div class="html-tag text-right mt-1">&lt;/P&gt;</div>
+        </div>
+
+        <div class="mt-8 pl-6 sm:pl-8 flex flex-wrap items-center gap-4">
+          <a href="#contact" class="btn-sharp inline-flex items-center justify-center px-8 py-3.5 text-xs font-medium text-white uppercase">
+            CONTACT ME
+          </a>
+          <a href="#work" class="inline-flex items-center gap-2 px-5 py-3.5 text-xs font-medium tracking-[0.18em] text-slate-300 hover:text-white uppercase transition-colors">
+            <span>VIEW WORK</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Centered Scroll Indicator -->
+    <a href="#who" class="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 text-slate-300/80 hover:text-white transition-colors">
+      <span class="text-[11px] tracking-[0.16em] font-normal">scroll</span>
+      <span class="w-[1px] h-11 bg-white/75 scroll-indicator-line"></span>
+    </a>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 01: WHO (ABOUT ME, PHILOSOPHY & EDUCATION)        -->
+  <!-- ========================================================= -->
+  <section id="who" class="relative py-24 sm:py-32 px-6 sm:px-12 lg:px-16 bg-[#0d0f14] border-t border-white/[0.06] overflow-hidden">
+    <div class="section-ambient-aura pointer-events-none absolute -top-24 right-10 w-[440px] h-[440px] rounded-full bg-blue-400/[0.05] blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto">
+      <div class="html-tag mb-2">&lt;SECTION id="who"&gt;</div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Column: Narrative Bio & Personal Philosophy -->
+        <div class="lg:col-span-7">
+          <div class="html-tag mb-1">&lt;H2&gt;</div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight pl-4">
+            Who I Am<span class="text-blue-300">.</span>
+          </h2>
+          <div class="html-tag mt-1 mb-8">&lt;/H2&gt;</div>
+
+          <div class="html-tag mb-2">&lt;P&gt;</div>
+          <div class="space-y-5 text-slate-300/90 text-sm sm:text-base leading-relaxed pl-4 border-l border-white/10">
+            <p>
+              My name is <strong class="text-white font-semibold">Muhammad Waqar Iqbal</strong>. I'm a <strong class="text-white font-medium">BS Computer Science student</strong> at the <span class="text-blue-200">University of Sargodha, Pakistan</span>. I have a strong interest in software development, web technologies, and programming.
+            </p>
+            <p>
+              My journey started with learning programming fundamentals and gradually moved toward building practical projects. I enjoy understanding how technology works, solving problems, and transforming ideas into functional digital experiences.
+            </p>
+            <p>
+              I'm continuously improving my programming knowledge and developing my skills through hands-on projects and consistent learning.
+            </p>
+          </div>
+          <div class="html-tag mt-2 mb-8">&lt;/P&gt;</div>
+
+          <!-- Personal Philosophy Blockquote -->
+          <div class="obsidian-card p-6 sm:p-7 relative">
+            <span class="font-code text-[11px] uppercase tracking-[0.2em] text-blue-300/80 block mb-2">
+              // Personal Philosophy
+            </span>
+            <blockquote class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">
+              “Learn with curiosity. Build with purpose. Improve with consistency.”
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Right Column: Education, Location & Professional Interests -->
+        <div class="lg:col-span-5 space-y-6 lg:mt-12">
+          <!-- Education Summary Card -->
+          <div class="obsidian-card p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-code text-xs tracking-[0.18em] text-blue-300 uppercase">Current Degree</span>
+              <span class="font-code text-[11px] text-blue-200 border border-blue-300/30 bg-blue-400/10 px-2.5 py-0.5">CGPA: 3.15</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">BS Computer Science (BSCS)</h3>
+            <p class="text-slate-300 text-sm mt-1">University of Sargodha, Pakistan</p>
+            <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span>Intermediate: <strong class="text-slate-200 font-medium">85%</strong></span>
+              <span>Matriculation: <strong class="text-slate-200 font-medium">88%</strong></span>
+            </div>
+          </div>
+
+          <!-- Base Location & Languages Card -->
+          <div class="obsidian-card p-6 sm:p-7">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <span class="font-code text-[11px] tracking-[0.18em] text-slate-400 uppercase block mb-1.5">Location</span>
+                <p class="text-white text-sm font-medium">Mianwali, Punjab</p>
+                <p class="text-slate-400 text-xs mt-0.5">Pakistan</p>
+              </div>
+              <div>
+                <span class="font-code text-[11px] tracking-[0.18em] text-slate-400 uppercase block mb-1.5">Languages</span>
+                <div class="flex flex-wrap gap-2 mt-1">
+                  <span class="text-xs px-2.5 py-1 bg-white/[0.04] border border-white/10 text-slate-200">English</span>
+                  <span class="text-xs px-2.5 py-1 bg-white/[0.04] border border-white/10 text-slate-200">Urdu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Professional Interests Tags -->
+          <div class="obsidian-card p-6 sm:p-7">
+            <span class="font-code text-xs tracking-[0.18em] text-blue-300 uppercase block mb-4">
+              Professional Interests
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs px-3 py-1.5 bg-[#161a23] border border-white/10 text-slate-200">Software Development</span>
+              <span class="text-xs px-3 py-1.5 bg-[#161a23] border border-white/10 text-slate-200">Web Development</span>
+              <span class="text-xs px-3 py-1.5 bg-[#161a23] border border-white/10 text-slate-200">Python Programming</span>
+              <span class="text-xs px-3 py-1.5 bg-[#161a23] border border-white/10 text-slate-200">Frontend Development</span>
+              <span class="text-xs px-3 py-1.5 bg-[#161a23] border border-white/10 text-slate-200">Backend Development</span>
+              <span class="text-xs px-3 py-1.5 bg-[#161a23] border border-white/10 text-slate-200">Problem Solving</span>
+              <span class="text-xs px-3 py-1.5 bg-[#161a23] border border-white/10 text-slate-200">Web Technologies</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="html-tag mt-12">&lt;/SECTION&gt;</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 02: EDUCATIONAL BACKGROUND & ACADEMIC RECORD      -->
+  <!-- ========================================================= -->
+  <section id="education" class="relative py-24 sm:py-32 px-6 sm:px-12 lg:px-16 bg-[#11141c] border-t border-white/[0.06] overflow-hidden">
+    <div class="section-ambient-aura pointer-events-none absolute -bottom-24 left-10 w-[420px] h-[420px] rounded-full bg-blue-400/[0.04] blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto">
+      <div class="html-tag mb-2">&lt;SECTION id="education"&gt;</div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="html-tag mb-1">&lt;H2&gt;</div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight pl-4">
+            Education<span class="text-blue-300">.</span>
+          </h2>
+          <div class="html-tag mt-1">&lt;/H2&gt;</div>
+        </div>
+        <p class="text-slate-400 text-xs sm:text-sm max-w-md font-code">
+          // Academic milestones, university degree progress, and foundational schooling results.
+        </p>
+      </div>
+
+      <div class="html-tag mb-3">&lt;EDUCATION&gt;</div>
+      <div class="html-tag pl-4 mb-5">&lt;UL class="academic-timeline"&gt;</div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 pl-0 sm:pl-4">
+        <!-- 01. University: BS Computer Science (3.15 CGPA) -->
+        <article class="obsidian-card p-6 sm:p-8 flex flex-col justify-between relative">
+          <div>
+            <div class="html-tag mb-3">&lt;LI level="university"&gt;</div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-code text-[11px] uppercase tracking-[0.2em] px-3 py-1 bg-blue-400/10 border border-blue-300/30 text-blue-200">
+                University &bull; Current
+              </span>
+              <span class="font-code text-xs text-slate-400">01</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug">
+              Bachelor of Science in Computer Science (BSCS)
+            </h3>
+            <p class="text-blue-200 text-sm font-medium mt-2">
+              University of Sargodha, Pakistan
+            </p>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-3">
+              Focusing on software engineering, data structures, object-oriented programming, web technologies, and practical software development.
+            </p>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-code uppercase tracking-wider text-slate-400">Current CGPA</span>
+              <span class="font-code font-semibold text-sm text-white">3.15 <span class="text-slate-400 font-normal">/ 4.00</span></span>
+            </div>
+            <div class="w-full h-1.5 bg-black/60 border border-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400/80 to-blue-200 shadow-[0_0_12px_rgba(147,197,253,0.65)]" style="width: 78.75%;"></div>
+            </div>
+            <div class="html-tag text-right mt-3">&lt;/LI&gt;</div>
+          </div>
+        </article>
+
+        <!-- 02. Intermediate (HSSC - 85%) -->
+        <article class="obsidian-card p-6 sm:p-8 flex flex-col justify-between relative">
+          <div>
+            <div class="html-tag mb-3">&lt;LI level="intermediate"&gt;</div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-code text-[11px] uppercase tracking-[0.2em] px-3 py-1 bg-white/[0.04] border border-white/15 text-slate-200">
+                Intermediate &bull; Completed
+              </span>
+              <span class="font-code text-xs text-slate-400">02</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug">
+              Intermediate (HSSC)
+            </h3>
+            <p class="text-slate-300 text-sm font-medium mt-2">
+              Higher Secondary School Certificate
+            </p>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-3">
+              Built strong analytical, mathematical, and logical problem-solving foundations preparing for undergraduate Computer Science studies.
+            </p>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-code uppercase tracking-wider text-slate-400">Aggregate Score</span>
+              <span class="font-code font-semibold text-sm text-blue-200">85%</span>
+            </div>
+            <div class="w-full h-1.5 bg-black/60 border border-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400/80 to-blue-200 shadow-[0_0_12px_rgba(147,197,253,0.65)]" style="width: 85%;"></div>
+            </div>
+            <div class="html-tag text-right mt-3">&lt;/LI&gt;</div>
+          </div>
+        </article>
+
+        <!-- 03. Matriculation (SSC - 88%) -->
+        <article class="obsidian-card p-6 sm:p-8 flex flex-col justify-between relative">
+          <div>
+            <div class="html-tag mb-3">&lt;LI level="matriculation"&gt;</div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-code text-[11px] uppercase tracking-[0.2em] px-3 py-1 bg-white/[0.04] border border-white/15 text-slate-200">
+                Matriculation &bull; Completed
+              </span>
+              <span class="font-code text-xs text-slate-400">03</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug">
+              Matriculation (SSC)
+            </h3>
+            <p class="text-slate-300 text-sm font-medium mt-2">
+              Secondary School Certificate
+            </p>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-3">
+              Completed secondary education with distinction in science and mathematics, sparking early curiosity in computing and technology.
+            </p>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-code uppercase tracking-wider text-slate-400">Aggregate Score</span>
+              <span class="font-code font-semibold text-sm text-blue-200">88%</span>
+            </div>
+            <div class="w-full h-1.5 bg-black/60 border border-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400/80 to-blue-200 shadow-[0_0_12px_rgba(147,197,253,0.65)]" style="width: 88%;"></div>
+            </div>
+            <div class="html-tag text-right mt-3">&lt;/LI&gt;</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="html-tag pl-4 mt-5">&lt;/UL&gt;</div>
+      <div class="html-tag mt-2">&lt;/EDUCATION&gt;</div>
+      <div class="html-tag mt-10">&lt;/SECTION&gt;</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 03: SKILLS (TECHNICAL STACK & PROFICIENCY)        -->
+  <!-- ========================================================= -->
+  <section id="skills" class="relative py-24 sm:py-32 px-6 sm:px-12 lg:px-16 bg-[#0d0f14] border-t border-white/[0.06] overflow-hidden">
+    <div class="section-ambient-aura pointer-events-none absolute top-16 right-12 w-[420px] h-[420px] rounded-full bg-blue-400/[0.04] blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto">
+      <div class="html-tag mb-2">&lt;SECTION id="skills"&gt;</div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="html-tag mb-1">&lt;H2&gt;</div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight pl-4">
+            Technical Skills<span class="text-blue-300">.</span>
+          </h2>
+          <div class="html-tag mt-1">&lt;/H2&gt;</div>
+        </div>
+        <p class="text-slate-400 text-xs sm:text-sm max-w-md font-code">
+          // Core programming languages, frontend web stack, and developer workflow tools.
+        </p>
+      </div>
+
+      <div class="html-tag mb-4">&lt;SKILLS&gt;</div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Card 1: Programming & Backend -->
+        <div class="obsidian-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+              <span class="font-code text-xs tracking-[0.18em] text-blue-300 uppercase">01 / Programming &amp; Backend</span>
+              <span class="font-code text-[11px] text-slate-500">&lt;DEV&gt;</span>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Python (85%) -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-lg text-white">Python</h3>
+                  <span class="font-code text-xs font-semibold text-blue-200 px-2.5 py-0.5 bg-blue-400/10 border border-blue-300/30">85%</span>
+                </div>
+                <div class="w-full h-1.5 bg-black/60 border border-white/10 overflow-hidden mb-3">
+                  <div class="h-full bg-gradient-to-r from-blue-400/85 to-blue-200 shadow-[0_0_12px_rgba(147,197,253,0.65)]" style="width: 85%;"></div>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Primary language for building structured software solutions, data-driven console applications, and backend logic. Experienced in writing clean, modular code for record management, automation, and algorithmic problem-solving.
+                </p>
+              </div>
+
+              <!-- PHP -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2.5">
+                  <h3 class="font-display font-bold text-lg text-white">PHP</h3>
+                  <span class="font-code text-[11px] uppercase tracking-wider text-slate-300 px-2.5 py-0.5 bg-white/[0.04] border border-white/10">Backend</span>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Used for developing dynamic server-side web applications and handling form processing, session management, and backend workflows. Helps connect frontend interfaces seamlessly with server logic.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="html-tag text-right mt-6">&lt;/DEV&gt;</div>
+        </div>
+
+        <!-- Card 2: Frontend & Web Technologies -->
+        <div class="obsidian-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+              <span class="font-code text-xs tracking-[0.18em] text-blue-300 uppercase">02 / Frontend &amp; Web Stack</span>
+              <span class="font-code text-[11px] text-slate-500">&lt;UI&gt;</span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- HTML5 -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">HTML5</h3>
+                  <span class="font-code text-[11px] uppercase tracking-wider text-slate-300 px-2.5 py-0.5 bg-white/[0.04] border border-white/10">Markup</span>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Structures semantic, accessible, and SEO-friendly web pages with clean markup architecture. Forms the reliable foundation for responsive multi-section portfolios and web interfaces.
+                </p>
+              </div>
+
+              <!-- CSS3 -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">CSS3</h3>
+                  <span class="font-code text-[11px] uppercase tracking-wider text-slate-300 px-2.5 py-0.5 bg-white/[0.04] border border-white/10">Styling</span>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Crafts modern, responsive layouts, dark-themed UI systems, smooth keyframe animations, and glassmorphic visual effects across desktop and mobile screens.
+                </p>
+              </div>
+
+              <!-- JavaScript (ES6+) -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">JavaScript (ES6+)</h3>
+                  <span class="font-code text-[11px] uppercase tracking-wider text-blue-200 px-2.5 py-0.5 bg-blue-400/10 border border-blue-300/30">Interactive</span>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Brings web pages to life with interactive DOM manipulation, dynamic state updates, real-time form validation, and smooth user-triggered animations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="html-tag text-right mt-6">&lt;/UI&gt;</div>
+        </div>
+
+        <!-- Card 3: Tools & Version Control -->
+        <div class="obsidian-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+              <span class="font-code text-xs tracking-[0.18em] text-blue-300 uppercase">03 / Tools &amp; Workflow</span>
+              <span class="font-code text-[11px] text-slate-500">&lt;TOOLS&gt;</span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- VS Code -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">VS Code</h3>
+                  <span class="font-code text-[11px] uppercase tracking-wider text-slate-300 px-2.5 py-0.5 bg-white/[0.04] border border-white/10">IDE</span>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Primary code editor configured with syntax highlighting, debugging tools, and productivity extensions for rapid full-stack development and clean code formatting.
+                </p>
+              </div>
+
+              <!-- Git -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">Git</h3>
+                  <span class="font-code text-[11px] uppercase tracking-wider text-slate-300 px-2.5 py-0.5 bg-white/[0.04] border border-white/10">VCS</span>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Tracks code changes reliably through branching, commits, and version history management, ensuring safe experimentation and organized project evolution.
+                </p>
+              </div>
+
+              <!-- GitHub -->
+              <div class="p-4 bg-black/35 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">GitHub</h3>
+                  <span class="font-code text-[11px] uppercase tracking-wider text-blue-200 px-2.5 py-0.5 bg-blue-400/10 border border-blue-300/30">Cloud &amp; Pages</span>
+                </div>
+                <p class="text-slate-300/90 text-xs sm:text-[13px] leading-relaxed">
+                  Hosts source code repositories, enables collaborative version control, and deploys live web portfolios seamlessly via GitHub Pages.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="html-tag text-right mt-6">&lt;/TOOLS&gt;</div>
+        </div>
+      </div>
+
+      <div class="html-tag mt-5">&lt;/SKILLS&gt;</div>
+      <div class="html-tag mt-10">&lt;/SECTION&gt;</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 04: FEATURED WORK & INTERACTIVE PYTHON DEMO       -->
+  <!-- ========================================================= -->
+  <section id="work" class="relative py-24 sm:py-32 px-6 sm:px-12 lg:px-16 bg-[#11141c] border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <div class="html-tag mb-2">&lt;SECTION id="work"&gt;</div>
+
+      <div class="mb-14">
+        <div class="html-tag mb-1">&lt;H2&gt;</div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight pl-4">
+          Featured Work<span class="text-blue-300">.</span>
+        </h2>
+        <div class="html-tag mt-1">&lt;/H2&gt;</div>
+      </div>
+
+      <!-- Featured Project Card: Student Management System -->
+      <div class="obsidian-card p-6 sm:p-10 lg:p-12 mb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Project Overview & Core Features -->
+          <div class="lg:col-span-5">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="font-code text-[11px] uppercase tracking-[0.2em] px-3 py-1 bg-blue-400/10 border border-blue-300/30 text-blue-200">
+                Software Development
+              </span>
+              <span class="font-code text-[11px] uppercase tracking-[0.2em] px-3 py-1 bg-white/[0.04] border border-white/10 text-slate-300">
+                Python
+              </span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+              Student Management System
+            </h3>
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mt-3">
+              A Python-based Student Management System designed to manage student records and academic information through a clean, structured interface.
+            </p>
+
+            <div class="mt-6 pt-6 border-t border-white/10">
+              <span class="font-code text-xs uppercase tracking-[0.18em] text-blue-300 block mb-3">
+                Core Capabilities
+              </span>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2"><span class="text-blue-300 font-code">01.</span> Add Student</li>
+                <li class="flex items-center gap-2"><span class="text-blue-300 font-code">02.</span> View Students</li>
+                <li class="flex items-center gap-2"><span class="text-blue-300 font-code">03.</span> Update Student</li>
+                <li class="flex items-center gap-2"><span class="text-blue-300 font-code">04.</span> Delete Student</li>
+                <li class="flex items-center gap-2"><span class="text-blue-300 font-code">05.</span> Calculate Average Marks</li>
+                <li class="flex items-center gap-2"><span class="text-blue-300 font-code">06.</span> Student Records</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: Live Interactive Python Logic Simulator -->
+          <div class="lg:col-span-7 bg-[#0a0c10] border border-white/10 rounded-[2px] p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="font-code text-xs text-slate-400 ml-2">student_manager.py — Interactive Simulator</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="avgMarksBadge" class="font-code text-xs px-3 py-1 bg-blue-400/15 border border-blue-300/35 text-blue-200">
+                  Avg: 86.7%
+                </span>
+                <button
+                  id="smsResetBtn"
+                  type="button"
+                  class="font-code text-[11px] px-2.5 py-1 border border-white/15 text-slate-400 hover:text-white hover:border-white/40 transition-colors cursor-pointer"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Add / Edit Student Form -->
+            <form id="smsDemoForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-5">
+              <input
+                id="smsRollInput"
+                type="text"
+                required
+                placeholder="ID (e.g. CS-104)"
+                class="sm:col-span-3 bg-[#14171f] border border-white/15 rounded-[2px] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-300"
+              />
+              <input
+                id="smsNameInput"
+                type="text"
+                required
+                placeholder="Student Name"
+                class="sm:col-span-5 bg-[#14171f] border border-white/15 rounded-[2px] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-300"
+              />
+              <input
+                id="smsMarksInput"
+                type="number"
+                min="0"
+                max="100"
+                required
+                placeholder="Marks (0-100)"
+                class="sm:col-span-2 bg-[#14171f] border border-white/15 rounded-[2px] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-300"
+              />
+              <button
+                id="smsSubmitBtn"
+                type="submit"
+                class="sm:col-span-2 bg-white text-[#0d0f14] hover:bg-blue-200 font-code font-medium text-xs uppercase tracking-wider py-2 px-3 rounded-[2px] transition-colors cursor-pointer"
+              >
+                + Add
+              </button>
+            </form>
+
+            <!-- Records Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-white/10 text-slate-400 font-code">
+                    <th class="py-2.5 px-2">ID</th>
+                    <th class="py-2.5 px-2">Student Name</th>
+                    <th class="py-2.5 px-2">Marks</th>
+                    <th class="py-2.5 px-2 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="smsRecordsBody" class="divide-y divide-white/[0.06] text-slate-200"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-code text-slate-400">
+              <span id="smsTotalCount">Total Records: 3</span>
+              <span>CRUD + Live Average Calculation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developer Notes & Engineering Insights (Blog Grid) -->
+      <div id="blog" class="pt-6">
+        <div class="html-tag mb-1">&lt;H3&gt;</div>
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight pl-4 mb-8">
+          Developer Notes &amp; Insights<span class="text-blue-300">.</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="obsidian-card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-code text-[11px] tracking-[0.18em] text-blue-300 uppercase">01 / Python</span>
+              <h4 class="font-display font-bold text-xl text-white mt-3 mb-3">
+                Structuring Clean CRUD Logic in Python
+              </h4>
+              <p class="text-slate-300/85 text-sm leading-relaxed">
+                How breaking down student record management into modular functions for adding, updating, deleting, and calculating averages makes code maintainable and bug-free.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 font-code text-[11px] text-slate-400">
+              Software Development &bull; Fundamentals
+            </div>
+          </article>
+
+          <article class="obsidian-card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-code text-[11px] tracking-[0.18em] text-blue-300 uppercase">02 / Web Stack</span>
+              <h4 class="font-display font-bold text-xl text-white mt-3 mb-3">
+                Bridging Frontend Interfaces with PHP &amp; Python
+              </h4>
+              <p class="text-slate-300/85 text-sm leading-relaxed">
+                Combining semantic HTML, responsive CSS, and interactive JavaScript with server-side logic to turn ideas into functional digital experiences.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 font-code text-[11px] text-slate-400">
+              Full-Stack Learning &bull; Web Technologies
+            </div>
+          </article>
+
+          <article class="obsidian-card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-code text-[11px] tracking-[0.18em] text-blue-300 uppercase">03 / Mindset</span>
+              <h4 class="font-display font-bold text-xl text-white mt-3 mb-3">
+                Consistency Over Intensity in CS
+              </h4>
+              <p class="text-slate-300/85 text-sm leading-relaxed">
+                Practical lessons from daily problem solving at the University of Sargodha: learn with curiosity, build with purpose, and improve with consistency.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 font-code text-[11px] text-slate-400">
+              University of Sargodha &bull; BS CS
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="html-tag mt-12">&lt;/SECTION&gt;</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 05: CERTIFICATIONS (PERMANENT CERTIFICATE + VIEW) -->
+  <!-- ========================================================= -->
+  <section id="credentials" class="relative py-24 sm:py-32 px-6 sm:px-12 lg:px-16 bg-[#0d0f14] border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <div class="html-tag mb-2">&lt;SECTION id="credentials"&gt;</div>
+
+      <div class="mb-14">
+        <div class="html-tag mb-1">&lt;H2&gt;</div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight pl-4">
+          Certifications<span class="text-blue-300">.</span>
+        </h2>
+        <div class="html-tag mt-1">&lt;/H2&gt;</div>
+      </div>
+
+      <div id="certificatesGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Permanent Certification Card (With Miniature Certificate & Single VIEW CERTIFICATE Button) -->
+        <div class="lg:col-span-7 obsidian-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="font-code text-xs tracking-[0.2em] text-blue-300 uppercase">Verified Certificate</span>
+              <span class="font-code text-[11px] text-slate-300 border border-white/10 px-2.5 py-0.5">Issued: 19 Nov 2025</span>
+            </div>
+
+            <!-- Embedded Certificate Miniature Preview (Single-click opens large screen modal) -->
+            <div
+              onclick="openCertificateModal()"
+              role="button"
+              tabindex="0"
+              aria-label="Open Full Certificate Preview"
+              onkeydown="if(event.key==='Enter'||event.key===' ')openCertificateModal()"
+              class="group relative w-full aspect-[1.414/1] bg-[#0c2e42] border border-white/15 overflow-hidden shadow-2xl mb-6 cursor-pointer"
+            >
+              <svg class="w-full h-full block" viewBox="0 0 1000 707" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="certBgMini" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0b2b3e" />
+                    <stop offset="50%" stop-color="#0e354d" />
+                    <stop offset="100%" stop-color="#082233" />
+                  </linearGradient>
+                  <linearGradient id="goldGradMini" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f6df98" />
+                    <stop offset="50%" stop-color="#d4a338" />
+                    <stop offset="100%" stop-color="#9e721b" />
+                  </linearGradient>
+                </defs>
+
+                <rect width="1000" height="707" fill="url(#certBgMini)" />
+                <polyline points="710,24 24,24 24,495" fill="none" stroke="#18878c" stroke-width="2" />
+                <polyline points="245,683 976,683 976,225" fill="none" stroke="#18878c" stroke-width="2" />
+
+                <!-- Top-Right Geometric Teal/Cyan Triangle Cluster -->
+                <g opacity="0.95">
+                  <polygon points="735,0 825,0 780,78" fill="#073d4a" />
+                  <polygon points="825,0 915,0 870,78" fill="#0d6e75" />
+                  <polygon points="915,0 1000,0 960,78" fill="#18a89e" />
+                  <polygon points="780,78 870,78 825,0" fill="#138c87" />
+                  <polygon points="870,78 960,78 915,0" fill="#21c4b2" />
+                  <polygon points="960,78 1000,78 1000,0" fill="#0c5c66" />
+                  <polygon points="825,156 915,156 870,78" fill="#0a4f5c" />
+                  <polygon points="915,156 1000,156 960,78" fill="#169c94" />
+                  <polygon points="870,78 960,78 915,156" fill="#094352" />
+                  <polygon points="960,78 1000,78 1000,156" fill="#25d1bc" />
+                  <polygon points="915,156 1000,156 960,234" fill="#0e6f78" />
+                  <polygon points="960,234 1000,234 1000,156" fill="#17a69c" />
+                  <polygon points="852,186 882,186 867,212" fill="#19b3a6" />
+                </g>
+
+                <!-- Bottom-Left Geometric Teal/Cyan Triangle Cluster -->
+                <g opacity="0.95">
+                  <polygon points="0,475 55,552 0,552" fill="#17a399" />
+                  <polygon points="0,552 55,552 0,630" fill="#0b5561" />
+                  <polygon points="55,552 110,630 0,630" fill="#1dc2b0" />
+                  <polygon points="0,630 110,630 55,707" fill="#0d6c75" />
+                  <polygon points="0,630 55,707 0,707" fill="#148f8a" />
+                  <polygon points="110,630 165,707 55,707" fill="#24cfb9" />
+                  <polygon points="110,630 220,630 165,707" fill="#094654" />
+                  <polygon points="165,707 275,707 220,630" fill="#15968f" />
+                  <polygon points="110,552 165,630 55,630" fill="#083d4a" />
+                  <polygon points="128,530 155,530 141,552" fill="#1eb8a8" />
+                </g>
+
+                <!-- Partner Logos -->
+                <g transform="translate(82, 82)">
+                  <circle cx="0" cy="0" r="35" fill="#0a2536" stroke="url(#goldGradMini)" stroke-width="3.5" />
+                  <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="13">iCode</text>
+                  <text x="0" y="13" text-anchor="middle" fill="#f5d782" font-family="Inter, sans-serif" font-weight="700" font-size="13">Guru</text>
+                </g>
+                <g transform="translate(166, 82)">
+                  <circle cx="0" cy="0" r="35" fill="#161b33" stroke="#d4a338" stroke-width="2" />
+                  <circle cx="0" cy="0" r="26" fill="none" stroke="#f6df98" stroke-width="1" stroke-dasharray="3 2" />
+                  <text x="0" y="5" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="17">UOS</text>
+                  <text x="0" y="21" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="6.5">1929</text>
+                </g>
+                <g transform="translate(250, 82)">
+                  <circle cx="0" cy="0" r="35" fill="#ffffff" stroke="#18878c" stroke-width="2" />
+                  <circle cx="0" cy="0" r="25" fill="none" stroke="#0c2e42" stroke-width="1" />
+                  <text x="0" y="3" text-anchor="middle" fill="#0c2e42" font-family="Inter, sans-serif" font-weight="800" font-size="10">CDC</text>
+                  <text x="0" y="14" text-anchor="middle" fill="#138c87" font-family="Inter, sans-serif" font-weight="700" font-size="7.5">UOS</text>
+                </g>
+                <g transform="translate(308, 60)">
+                  <rect x="0" y="0" width="76" height="44" rx="3" fill="#ffffff" />
+                  <text x="38" y="23" text-anchor="middle" fill="#0c2e42" font-family="Inter, sans-serif" font-weight="800" font-size="18">ORIC</text>
+                  <text x="38" y="35" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="5.5">UNIVERSITY OF SARGODHA</text>
+                </g>
+
+                <!-- Issue Date -->
+                <text x="580" y="92" fill="#e2e8f0" font-family="Inter, sans-serif" font-weight="600" font-size="13" letter-spacing="0.06em">DATE:</text>
+                <text x="632" y="92" fill="#ffffff" font-family="Georgia, serif" font-size="14">19 Nov 2025</text>
+                <line x1="628" y1="96" x2="725" y2="96" stroke="#94a3b8" stroke-width="1" />
+
+                <!-- Title -->
+                <text x="500" y="200" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="0.08em">CERTIFICATE</text>
+
+                <!-- Gold Diamond Dividers -->
+                <g transform="translate(500, 232)">
+                  <line x1="-225" y1="0" x2="-125" y2="0" stroke="#e5b94c" stroke-width="2" />
+                  <polygon points="-225,0 -218,-5 -211,0 -218,5" fill="#e5b94c" />
+                  <polygon points="-132,0 -125,-5 -118,0 -125,5" fill="#e5b94c" />
+                  <text x="0" y="6" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-weight="500" font-size="18" letter-spacing="0.22em">OF APPRECIATION</text>
+                  <line x1="125" y1="0" x2="225" y2="0" stroke="#e5b94c" stroke-width="2" />
+                  <polygon points="118,0 125,-5 132,0 125,5" fill="#e5b94c" />
+                  <polygon points="211,0 218,-5 225,0 218,5" fill="#e5b94c" />
+                </g>
+
+                <text x="500" y="282" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="17" letter-spacing="0.03em">This Certificate is Proudly Presented To</text>
+                <text x="500" y="346" text-anchor="middle" fill="#ffffff" font-family="'Brush Script MT', 'Segoe Script', Georgia, cursive" font-style="italic" font-size="48">M. Waqar Iqbal Malik</text>
+                <line x1="275" y1="362" x2="725" y2="362" stroke="#d9a738" stroke-width="1.8" />
+
+                <text x="500" y="405" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="16.5">
+                  In recognition of successfully completing the course <tspan font-weight="700" fill="#ffffff">“Python for Absolute Beginners,”</tspan> held from
+                </text>
+                <text x="500" y="431" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="16.5">
+                  13th Oct to 7th Nov 2025. Your dedication and active participation are truly commendable. We wish you
+                </text>
+                <text x="500" y="457" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="16.5">
+                  continued success in your learning journey.
+                </text>
+
+                <!-- Signatures -->
+                <g transform="translate(325, 545)">
+                  <text x="0" y="-14" text-anchor="middle" fill="#e2e8f0" font-family="'Brush Script MT', Georgia, cursive" font-style="italic" font-size="22">Zafar Shahid</text>
+                  <line x1="-75" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="1" />
+                  <text x="0" y="18" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="13">Dr. Zafar Shahid</text>
+                  <text x="0" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Founder &amp; President</text>
+                  <text x="0" y="45" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">of iCodeGuru</text>
+                </g>
+                <g transform="translate(500, 545)">
+                  <text x="0" y="-14" text-anchor="middle" fill="#e2e8f0" font-family="'Brush Script MT', Georgia, cursive" font-style="italic" font-size="22">Masooma</text>
+                  <line x1="-75" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="1" />
+                  <text x="0" y="18" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="13">Masooma Zahara</text>
+                  <text x="0" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Career Development Officer</text>
+                  <text x="0" y="45" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">University Of Sargodha</text>
+                </g>
+                <g transform="translate(675, 545)">
+                  <text x="0" y="-14" text-anchor="middle" fill="#e2e8f0" font-family="'Brush Script MT', Georgia, cursive" font-style="italic" font-size="22">Ahmad Raza</text>
+                  <line x1="-75" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="1" />
+                  <text x="0" y="18" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="13">Dr. Ahmad Raza Bilal</text>
+                  <text x="0" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Director ORIC</text>
+                  <text x="0" y="45" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">University Of Sargodha</text>
+                </g>
+
+                <!-- Gold Circular Seal -->
+                <g transform="translate(882, 565)">
+                  <circle cx="0" cy="0" r="56" fill="url(#goldGradMini)" />
+                  <circle cx="0" cy="0" r="48" fill="#0b283a" stroke="#f6df98" stroke-width="1.5" />
+                  <circle cx="0" cy="0" r="34" fill="none" stroke="#d4a338" stroke-width="1" stroke-dasharray="2 2" />
+                  <text x="0" y="-37" text-anchor="middle" fill="#f6df98" font-family="Inter, sans-serif" font-weight="700" font-size="7" letter-spacing="0.14em">ICODEGURU</text>
+                  <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15">iCode</text>
+                  <text x="0" y="14" text-anchor="middle" fill="#f6df98" font-family="Inter, sans-serif" font-weight="700" font-size="15">Guru</text>
+                  <text x="0" y="42" text-anchor="middle" fill="#f6df98" font-family="Inter, sans-serif" font-weight="600" font-size="6.2" letter-spacing="0.08em">CALIFORNIA, USA</text>
+                </g>
+              </svg>
+
+              <!-- Hover Overlay -->
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-[#0d0f14]/95 border border-blue-300/50 text-white font-code text-xs tracking-[0.18em] px-5 py-2.5 uppercase shadow-xl">
+                  View on Large Screen
+                </span>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl text-white">
+              Python for Absolute Beginners — Certificate of Appreciation
+            </h3>
+            <p class="text-slate-300 text-sm mt-2">
+              Issuing Organization: <strong class="text-white font-medium">iCodeGuru</strong> &amp; <strong class="text-white font-medium">University of Sargodha (CDC-UOS &amp; ORIC)</strong>
+            </p>
+            <p class="text-xs text-slate-400 mt-1.5">
+              Presented to <span class="text-slate-200">M. Waqar Iqbal Malik</span> &bull; Duration: 13th Oct to 7th Nov 2025
+            </p>
+          </div>
+
+          <!-- Single VIEW CERTIFICATE Button Only (No Add/Remove Options) -->
+          <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <span class="font-code text-xs text-blue-200">Verified Credential &bull; 19 Nov 2025</span>
+            <button
+              type="button"
+              onclick="openCertificateModal()"
+              class="btn-sharp inline-flex items-center gap-2 px-6 py-2.5 text-xs font-medium text-white uppercase cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>VIEW CERTIFICATE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Curriculum Vitae / Resume Card -->
+        <div class="lg:col-span-5 obsidian-card p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="font-code text-xs tracking-[0.2em] text-slate-400 uppercase block mb-5">
+              Curriculum Vitae
+            </span>
+            <h3 class="font-display font-bold text-2xl text-white">
+              Full Developer Resume
+            </h3>
+            <p class="text-slate-300/90 text-sm leading-relaxed mt-3">
+              View or print a clean, formatted summary of Muhammad Waqar Iqbal’s education at the University of Sargodha, Python &amp; web stack, verified iCodeGuru certification, and software projects.
+            </p>
+            <div class="mt-6 space-y-2.5 text-xs text-slate-300 border-t border-white/10 pt-5">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Degree:</span>
+                <span class="font-medium text-white">BS Computer Science</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">University:</span>
+                <span class="font-medium text-white">University of Sargodha</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Primary Stack:</span>
+                <span class="font-medium text-blue-200">Python, JS, PHP, HTML/CSS</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10">
+            <button id="openResumeCardBtn" type="button" class="btn-sharp w-full sm:w-auto px-6 py-2.5 text-xs font-medium text-white uppercase cursor-pointer">
+              OPEN RESUME VIEW
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="html-tag mt-12">&lt;/SECTION&gt;</div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 06: CONTACT & FOOTER                              -->
+  <!-- ========================================================= -->
+  <section id="contact" class="relative py-24 sm:py-32 px-6 sm:px-12 lg:px-16 bg-[#11141c] border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <div class="html-tag mb-2">&lt;SECTION id="contact"&gt;</div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Column: Direct Contact Channels -->
+        <div class="lg:col-span-5">
+          <div class="html-tag mb-1">&lt;H2&gt;</div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight pl-4">
+            Get In Touch<span class="text-blue-300">.</span>
+          </h2>
+          <div class="html-tag mt-1 mb-6">&lt;/H2&gt;</div>
+
+          <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-8 pl-4 border-l border-white/10">
+            Have a software project, web development opportunity, or collaboration idea? Feel free to reach out directly via email, WhatsApp, or LinkedIn.
+          </p>
+
+          <div class="space-y-4">
+            <!-- Email -->
+            <div class="obsidian-card p-5 flex items-center justify-between gap-4">
+              <div>
+                <span class="font-code text-[11px] uppercase tracking-[0.18em] text-blue-300 block">Email</span>
+                <a href="mailto:mwaqar.iqbal2007@gmail.com" class="text-sm font-medium text-white hover:text-blue-200 transition-colors break-all">
+                  mwaqar.iqbal2007@gmail.com
+                </a>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('mwaqar.iqbal2007@gmail.com', 'Email copied to clipboard!')"
+                class="font-code text-[11px] px-3 py-1.5 border border-white/15 text-slate-300 hover:text-white hover:border-white/40 transition-colors cursor-pointer shrink-0"
+              >
+                COPY
+              </button>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="obsidian-card p-5 flex items-center justify-between gap-4">
+              <div>
+                <span class="font-code text-[11px] uppercase tracking-[0.18em] text-blue-300 block">WhatsApp</span>
+                <a href="https://wa.me/923104640615" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-white hover:text-blue-200 transition-colors">
+                  +92 310 4640615
+                </a>
+              </div>
+              <a
+                href="https://wa.me/923104640615"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-code text-[11px] px-3 py-1.5 border border-white/15 text-slate-300 hover:text-white hover:border-white/40 transition-colors shrink-0"
+              >
+                CHAT &rarr;
+              </a>
+            </div>
+
+            <!-- LinkedIn -->
+            <div class="obsidian-card p-5 flex items-center justify-between gap-4">
+              <div>
+                <span class="font-code text-[11px] uppercase tracking-[0.18em] text-blue-300 block">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/malikwaqariqbal/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-white hover:text-blue-200 transition-colors">
+                  linkedin.com/in/malikwaqariqbal
+                </a>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/malikwaqariqbal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-code text-[11px] px-3 py-1.5 border border-white/15 text-slate-300 hover:text-white hover:border-white/40 transition-colors shrink-0"
+              >
+                CONNECT &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Quick Direct Message Form -->
+        <div class="lg:col-span-7 lg:mt-10">
+          <div class="obsidian-card p-6 sm:p-10">
+            <span class="font-code text-xs tracking-[0.2em] text-blue-300 uppercase block mb-2">
+              // Direct Message
+            </span>
+            <h3 class="font-display font-bold text-2xl text-white mb-6">
+              Send a Quick Note
+            </h3>
+
+            <form id="contactForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="senderName" class="block font-code text-xs text-slate-400 mb-2">Your Name</label>
+                  <input
+                    id="senderName"
+                    type="text"
+                    required
+                    placeholder="Enter your name"
+                    class="w-full bg-[#0a0c10] border border-white/15 rounded-[2px] px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-300 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block font-code text-xs text-slate-400 mb-2">Your Email</label>
+                  <input
+                    id="senderEmail"
+                    type="email"
+                    required
+                    placeholder="name@example.com"
+                    class="w-full bg-[#0a0c10] border border-white/15 rounded-[2px] px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-300 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block font-code text-xs text-slate-400 mb-2">Message</label>
+                <textarea
+                  id="senderMessage"
+                  rows="4"
+                  required
+                  placeholder="Write your message or project inquiry..."
+                  class="w-full bg-[#0a0c10] border border-white/15 rounded-[2px] px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-300 transition-colors"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-sharp px-8 py-3.5 text-xs font-medium text-white uppercase cursor-pointer">
+                SEND MESSAGE
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="html-tag mt-14 mb-4">&lt;/SECTION&gt;</div>
+      <div class="space-y-1">
+        <div class="html-tag pl-4">&lt;/BODY&gt;</div>
+        <div class="html-tag">&lt;/HTML&gt;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Dark Footer -->
+  <footer class="bg-[#0a0c10] border-t border-white/[0.06] py-8 px-6 sm:px-12 lg:px-16">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>&copy; <span id="currentYear">2026</span> Muhammad Waqar Iqbal. All rights reserved.</p>
+      <p class="font-code text-[11px] text-slate-500">Mianwali, Punjab, Pakistan &bull; Built with Purpose</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- LARGE FULL-SCREEN CERTIFICATE VIEWER LIGHTBOX MODAL       -->
+  <!-- ========================================================= -->
+  <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="relative bg-[#14171f] border border-blue-300/30 rounded-[2px] text-slate-200 p-4 sm:p-6 shadow-2xl my-auto" style="width: min(94vw, 1100px);">
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3.5 mb-4">
+        <div>
+          <span class="font-code text-[11px] tracking-[0.2em] text-blue-300 uppercase block">Verified Credential &bull; Full-Screen View</span>
+          <h3 class="font-display font-bold text-base sm:text-xl text-white mt-0.5">
+            Certificate of Appreciation — Python for Absolute Beginners
+          </h3>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="printCertificate()" class="font-code text-xs px-3.5 py-2 border border-white/25 rounded-[2px] text-white hover:bg-white hover:text-[#0d0f14] transition-colors cursor-pointer">
+            PRINT / SAVE PDF
+          </button>
+          <button id="closeCertificateBtn" type="button" aria-label="Close Certificate Modal" class="p-2 text-slate-300 hover:text-white border border-white/15 rounded-[2px] hover:border-white/40 transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="certificatePrintable" class="bg-[#091520] border border-white/15 p-1.5 sm:p-2.5 shadow-inner overflow-hidden">
+        <svg class="w-full h-auto block max-h-[75vh] mx-auto" viewBox="0 0 1000 707" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="certBgFull" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b2b3e" />
+              <stop offset="50%" stop-color="#0e354d" />
+              <stop offset="100%" stop-color="#082233" />
+            </linearGradient>
+            <linearGradient id="goldGradFull" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f6df98" />
+              <stop offset="50%" stop-color="#d4a338" />
+              <stop offset="100%" stop-color="#9e721b" />
+            </linearGradient>
+          </defs>
+
+          <rect width="1000" height="707" fill="url(#certBgFull)" />
+          <polyline points="710,24 24,24 24,495" fill="none" stroke="#18878c" stroke-width="2" />
+          <polyline points="245,683 976,683 976,225" fill="none" stroke="#18878c" stroke-width="2" />
+
+          <g opacity="0.95">
+            <polygon points="735,0 825,0 780,78" fill="#073d4a" />
+            <polygon points="825,0 915,0 870,78" fill="#0d6e75" />
+            <polygon points="915,0 1000,0 960,78" fill="#18a89e" />
+            <polygon points="780,78 870,78 825,0" fill="#138c87" />
+            <polygon points="870,78 960,78 915,0" fill="#21c4b2" />
+            <polygon points="960,78 1000,78 1000,0" fill="#0c5c66" />
+            <polygon points="825,156 915,156 870,78" fill="#0a4f5c" />
+            <polygon points="915,156 1000,156 960,78" fill="#169c94" />
+            <polygon points="870,78 960,78 915,156" fill="#094352" />
+            <polygon points="960,78 1000,78 1000,156" fill="#25d1bc" />
+            <polygon points="915,156 1000,156 960,234" fill="#0e6f78" />
+            <polygon points="960,234 1000,234 1000,156" fill="#17a69c" />
+            <polygon points="852,186 882,186 867,212" fill="#19b3a6" />
+          </g>
+
+          <g opacity="0.95">
+            <polygon points="0,475 55,552 0,552" fill="#17a399" />
+            <polygon points="0,552 55,552 0,630" fill="#0b5561" />
+            <polygon points="55,552 110,630 0,630" fill="#1dc2b0" />
+            <polygon points="0,630 110,630 55,707" fill="#0d6c75" />
+            <polygon points="0,630 55,707 0,707" fill="#148f8a" />
+            <polygon points="110,630 165,707 55,707" fill="#24cfb9" />
+            <polygon points="110,630 220,630 165,707" fill="#094654" />
+            <polygon points="165,707 275,707 220,630" fill="#15968f" />
+            <polygon points="110,552 165,630 55,630" fill="#083d4a" />
+            <polygon points="128,530 155,530 141,552" fill="#1eb8a8" />
+          </g>
+
+          <g transform="translate(82, 82)">
+            <circle cx="0" cy="0" r="35" fill="#0a2536" stroke="url(#goldGradFull)" stroke-width="3.5" />
+            <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="13">iCode</text>
+            <text x="0" y="13" text-anchor="middle" fill="#f5d782" font-family="Inter, sans-serif" font-weight="700" font-size="13">Guru</text>
+          </g>
+          <g transform="translate(166, 82)">
+            <circle cx="0" cy="0" r="35" fill="#161b33" stroke="#d4a338" stroke-width="2" />
+            <circle cx="0" cy="0" r="26" fill="none" stroke="#f6df98" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="0" y="5" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="17">UOS</text>
+            <text x="0" y="21" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="6.5">1929</text>
+          </g>
+          <g transform="translate(250, 82)">
+            <circle cx="0" cy="0" r="35" fill="#ffffff" stroke="#18878c" stroke-width="2" />
+            <circle cx="0" cy="0" r="25" fill="none" stroke="#0c2e42" stroke-width="1" />
+            <text x="0" y="3" text-anchor="middle" fill="#0c2e42" font-family="Inter, sans-serif" font-weight="800" font-size="10">CDC</text>
+            <text x="0" y="14" text-anchor="middle" fill="#138c87" font-family="Inter, sans-serif" font-weight="700" font-size="7.5">UOS</text>
+          </g>
+          <g transform="translate(308, 60)">
+            <rect x="0" y="0" width="76" height="44" rx="3" fill="#ffffff" />
+            <text x="38" y="23" text-anchor="middle" fill="#0c2e42" font-family="Inter, sans-serif" font-weight="800" font-size="18">ORIC</text>
+            <text x="38" y="35" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="5.5">UNIVERSITY OF SARGODHA</text>
+          </g>
+
+          <text x="580" y="92" fill="#e2e8f0" font-family="Inter, sans-serif" font-weight="600" font-size="13" letter-spacing="0.06em">DATE:</text>
+          <text x="632" y="92" fill="#ffffff" font-family="Georgia, serif" font-size="14">19 Nov 2025</text>
+          <line x1="628" y1="96" x2="725" y2="96" stroke="#94a3b8" stroke-width="1" />
+
+          <text x="500" y="200" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="0.08em">CERTIFICATE</text>
+
+          <g transform="translate(500, 232)">
+            <line x1="-225" y1="0" x2="-125" y2="0" stroke="#e5b94c" stroke-width="2" />
+            <polygon points="-225,0 -218,-5 -211,0 -218,5" fill="#e5b94c" />
+            <polygon points="-132,0 -125,-5 -118,0 -125,5" fill="#e5b94c" />
+            <text x="0" y="6" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-weight="500" font-size="18" letter-spacing="0.22em">OF APPRECIATION</text>
+            <line x1="125" y1="0" x2="225" y2="0" stroke="#e5b94c" stroke-width="2" />
+            <polygon points="118,0 125,-5 132,0 125,5" fill="#e5b94c" />
+            <polygon points="211,0 218,-5 225,0 218,5" fill="#e5b94c" />
+          </g>
+
+          <text x="500" y="282" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="17" letter-spacing="0.03em">This Certificate is Proudly Presented To</text>
+          <text x="500" y="346" text-anchor="middle" fill="#ffffff" font-family="'Brush Script MT', 'Segoe Script', Georgia, cursive" font-style="italic" font-size="48">M. Waqar Iqbal Malik</text>
+          <line x1="275" y1="362" x2="725" y2="362" stroke="#d9a738" stroke-width="1.8" />
+
+          <text x="500" y="405" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="16.5">
+            In recognition of successfully completing the course <tspan font-weight="700" fill="#ffffff">“Python for Absolute Beginners,”</tspan> held from
+          </text>
+          <text x="500" y="431" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="16.5">
+            13th Oct to 7th Nov 2025. Your dedication and active participation are truly commendable. We wish you
+          </text>
+          <text x="500" y="457" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="16.5">
+            continued success in your learning journey.
+          </text>
+
+          <g transform="translate(325, 545)">
+            <text x="0" y="-14" text-anchor="middle" fill="#e2e8f0" font-family="'Brush Script MT', Georgia, cursive" font-style="italic" font-size="22">Zafar Shahid</text>
+            <line x1="-75" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="18" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="13">Dr. Zafar Shahid</text>
+            <text x="0" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Founder &amp; President</text>
+            <text x="0" y="45" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">of iCodeGuru</text>
+          </g>
+          <g transform="translate(500, 545)">
+            <text x="0" y="-14" text-anchor="middle" fill="#e2e8f0" font-family="'Brush Script MT', Georgia, cursive" font-style="italic" font-size="22">Masooma</text>
+            <line x1="-75" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="18" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="13">Masooma Zahara</text>
+            <text x="0" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Career Development Officer</text>
+            <text x="0" y="45" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">University Of Sargodha</text>
+          </g>
+          <g transform="translate(675, 545)">
+            <text x="0" y="-14" text-anchor="middle" fill="#e2e8f0" font-family="'Brush Script MT', Georgia, cursive" font-style="italic" font-size="22">Ahmad Raza</text>
+            <line x1="-75" y1="0" x2="75" y2="0" stroke="#94a3b8" stroke-width="1" />
+            <text x="0" y="18" text-anchor="middle" fill="#f6df98" font-family="Georgia, serif" font-weight="700" font-size="13">Dr. Ahmad Raza Bilal</text>
+            <text x="0" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Director ORIC</text>
+            <text x="0" y="45" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">University Of Sargodha</text>
+          </g>
+
+          <g transform="translate(882, 565)">
+            <circle cx="0" cy="0" r="56" fill="url(#goldGradFull)" />
+            <circle cx="0" cy="0" r="48" fill="#0b283a" stroke="#f6df98" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="34" fill="none" stroke="#d4a338" stroke-width="1" stroke-dasharray="2 2" />
+            <text x="0" y="-37" text-anchor="middle" fill="#f6df98" font-family="Inter, sans-serif" font-weight="700" font-size="7" letter-spacing="0.14em">ICODEGURU</text>
+            <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="15">iCode</text>
+            <text x="0" y="14" text-anchor="middle" fill="#f6df98" font-family="Inter, sans-serif" font-weight="700" font-size="15">Guru</text>
+            <text x="0" y="42" text-anchor="middle" fill="#f6df98" font-family="Inter, sans-serif" font-weight="600" font-size="6.2" letter-spacing="0.08em">CALIFORNIA, USA</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <span>Issued by iCodeGuru &amp; University of Sargodha &bull; 19 Nov 2025</span>
+        <button type="button" onclick="closeCertificateModal()" class="btn-sharp px-6 py-2 text-xs text-white uppercase cursor-pointer">
+          CLOSE PREVIEW
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- RESUME MODAL (Triggered by Top-Right RESUME Button)       -->
+  <!-- ========================================================= -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto">
+    <div id="resumePrintable" class="relative w-full max-w-3xl bg-[#14171f] border border-white/15 rounded-[2px] text-slate-200 p-6 sm:p-10 shadow-2xl my-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="font-code text-xs tracking-[0.2em] text-blue-300 uppercase">Curriculum Vitae</span>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="printResume()" class="font-code text-xs px-3.5 py-1.5 border border-white/25 rounded-[2px] text-white hover:bg-white hover:text-[#0d0f14] transition-colors cursor-pointer">
+            PRINT / PDF
+          </button>
+          <button id="closeResumeBtn" type="button" aria-label="Close Resume" class="p-1.5 text-slate-400 hover:text-white cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="border-b border-white/10 pb-6 mb-6">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Muhammad Waqar Iqbal</h2>
+        <p class="text-blue-200 text-sm font-medium mt-1">Software Developer &bull; BS Computer Science Student</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-slate-400 mt-3">
+          <span>Mianwali, Punjab, Pakistan</span>
+          <span>mwaqar.iqbal2007@gmail.com</span>
+          <span>+92 310 4640615</span>
+          <span>linkedin.com/in/malikwaqariqbal</span>
+        </div>
+      </div>
+
+      <div class="space-y-6 text-sm">
+        <div>
+          <h3 class="font-code text-xs uppercase tracking-[0.2em] text-blue-300 mb-2">Profile</h3>
+          <p class="text-slate-300 leading-relaxed">
+            BS Computer Science student at the University of Sargodha, Pakistan, focused on software development, web technologies, and programming. Dedicated to solving problems and transforming ideas into functional digital experiences.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-code text-xs uppercase tracking-[0.2em] text-blue-300 mb-2">Education</h3>
+            <ul class="space-y-2 text-xs">
+              <li>
+                <p class="font-semibold text-white">BS Computer Science (BSCS) — 3.15 CGPA</p>
+                <p class="text-slate-400">University of Sargodha, Pakistan</p>
+              </li>
+              <li>
+                <p class="font-semibold text-white">Intermediate (HSSC) — 85%</p>
+                <p class="text-slate-400">Completed</p>
+              </li>
+              <li>
+                <p class="font-semibold text-white">Matriculation (SSC) — 88%</p>
+                <p class="text-slate-400">Completed</p>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-code text-xs uppercase tracking-[0.2em] text-blue-300 mb-2">Certifications</h3>
+            <p class="font-semibold text-white">Python for Absolute Beginners</p>
+            <p class="text-slate-400 text-xs">Issued by iCodeGuru &amp; University of Sargodha (19 Nov 2025)</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-code text-xs uppercase tracking-[0.2em] text-blue-300 mb-2">Technical Skills</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">
+            <strong class="text-white">Languages:</strong> Python (85%), JavaScript, PHP &bull;
+            <strong class="text-white">Frontend:</strong> HTML, CSS, JavaScript &bull;
+            <strong class="text-white">Backend:</strong> PHP, Python &bull;
+            <strong class="text-white">Tools:</strong> VS Code, Git, GitHub
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-code text-xs uppercase tracking-[0.2em] text-blue-300 mb-2">Featured Project</h3>
+          <p class="font-semibold text-white">Student Management System (Python)</p>
+          <p class="text-slate-300 text-xs mt-1 leading-relaxed">
+            Designed to manage student records and academic information featuring Add Student, View Students, Update Student, Delete Student, Calculate Average Marks, and Student Records management.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- COMPLETE, ZERO-ERROR JAVASCRIPT LOGIC                     -->
+  <!-- ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dynamic Footer Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 1B. Circular Hero Profile Avatar Loader (Auto-loads assets/profile.jpg + Live File Upload Preview)
+      const heroProfileImg = document.getElementById('heroProfileImg');
+      const heroProfileFallback = document.getElementById('heroProfileFallback');
+      const profilePhotoInput = document.getElementById('profilePhotoInput');
+
+      if (heroProfileImg && heroProfileFallback) {
+        heroProfileImg.addEventListener('load', () => {
+          heroProfileImg.classList.remove('hidden');
+          heroProfileFallback.classList.add('hidden');
+        });
+        heroProfileImg.addEventListener('error', () => {
+          heroProfileImg.classList.add('hidden');
+          heroProfileFallback.classList.remove('hidden');
+        });
+        if (heroProfileImg.complete && heroProfileImg.naturalWidth > 0) {
+          heroProfileImg.classList.remove('hidden');
+          heroProfileFallback.classList.add('hidden');
+        }
+      }
+
+      if (profilePhotoInput && heroProfileImg && heroProfileFallback) {
+        profilePhotoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (ev.target && ev.target.result) {
+              heroProfileImg.src = ev.target.result;
+              heroProfileImg.classList.remove('hidden');
+              heroProfileFallback.classList.add('hidden');
+              if (typeof window.showToast === 'function') {
+                window.showToast('Profile photo preview updated!');
+              }
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // 2. Subtle Web Audio API Click Synthesizer (Safely wrapped in try/catch)
+      let audioCtx = null;
+      function playLampClickSound(turningOn) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(turningOn ? 600 : 380, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(turningOn ? 900 : 230, audioCtx.currentTime + 0.045);
+
+          gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.055);
+        } catch (err) {
+          // Ignore if browser blocks autoplay audio
+        }
+      }
+
+      // 3. Interactive Streetlamp Toggle ("turn on the lamp!" / "turn off the lamp!")
+      const lampToggleBtn = document.getElementById('lampToggleBtn');
+      const lampToggleKnob = document.getElementById('lampToggleKnob');
+      const lampStatusLabel = document.getElementById('lampStatusLabel');
+      const streetlampStructure = document.getElementById('streetlampStructure');
+      let isLampOn = true;
+
+      function syncLampUI(playSound = false) {
+        document.body.classList.toggle('lamp-on', isLampOn);
+        if (lampToggleBtn) {
+          lampToggleBtn.setAttribute('aria-checked', String(isLampOn));
+        }
+        if (lampToggleKnob) {
+          if (isLampOn) {
+            lampToggleKnob.classList.add('translate-x-6', 'bg-blue-100', 'shadow-[0_0_12px_#93c5fd]');
+            lampToggleKnob.classList.remove('translate-x-0', 'bg-amber-300', 'shadow-[0_0_10px_#fbbf24]');
+          } else {
+            lampToggleKnob.classList.remove('translate-x-6', 'bg-blue-100', 'shadow-[0_0_12px_#93c5fd]');
+            lampToggleKnob.classList.add('translate-x-0', 'bg-amber-300', 'shadow-[0_0_10px_#fbbf24]');
+          }
+        }
+        if (lampStatusLabel) {
+          lampStatusLabel.textContent = isLampOn ? 'turn off the lamp!' : 'turn on the lamp!';
+        }
+        if (playSound) {
+          playLampClickSound(isLampOn);
+        }
+      }
+
+      function toggleLampState() {
+        isLampOn = !isLampOn;
+        syncLampUI(true);
+      }
+
+      if (lampToggleBtn) {
+        lampToggleBtn.addEventListener('click', toggleLampState);
+      }
+      if (streetlampStructure) {
+        streetlampStructure.addEventListener('click', toggleLampState);
+        streetlampStructure.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleLampState();
+          }
+        });
+      }
+      syncLampUI(false);
+
+      // 4. Top Scroll Progress Bar + Move-To-Up Button (with Live Scroll %) + Navbar Backdrop
+      const topNavbar = document.getElementById('topNavbar');
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      const moveToTopBtn = document.getElementById('moveToTopBtn');
+      const scrollPercentBadge = document.getElementById('scrollPercentBadge');
+      let scrollTicking = false;
+
+      function updateScrollFeatures() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        const roundedPercent = Math.round(scrollPercent);
+
+        if (scrollProgressBar) {
+          scrollProgressBar.style.width = `${scrollPercent}%`;
+        }
+
+        if (scrollPercentBadge) {
+          scrollPercentBadge.textContent = `${roundedPercent}%`;
+        }
+
+        if (moveToTopBtn) {
+          if (scrollTop > 300) {
+            moveToTopBtn.classList.add('visible');
+          } else {
+            moveToTopBtn.classList.remove('visible');
+          }
+        }
+
+        if (topNavbar) {
+          if (scrollTop > 40) {
+            topNavbar.classList.add('bg-[#0d0f14]/92', 'backdrop-blur-md', 'border-b', 'border-white/[0.06]', 'py-4');
+            topNavbar.classList.remove('py-6');
+          } else {
+            topNavbar.classList.remove('bg-[#0d0f14]/92', 'backdrop-blur-md', 'border-b', 'border-white/[0.06]', 'py-4');
+            topNavbar.classList.add('py-6');
+          }
+        }
+
+        scrollTicking = false;
+      }
+
+      function onScrollOrResize() {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(updateScrollFeatures);
+          scrollTicking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      updateScrollFeatures();
+
+      if (moveToTopBtn) {
+        moveToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // 5. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 6. Toast Notification Helper
+      let toastTimeout = null;
+      window.showToast = function(message) {
+        const toast = document.getElementById('toastNotification');
+        const toastMsg = document.getElementById('toastMessage');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 3000);
+      };
+
+      // 7. Clipboard Copy Helper (Uses document.execCommand('copy') for iFrame compatibility)
+      window.copyText = function(text, successMessage) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          window.showToast(successMessage);
+        } catch (err) {
+          window.showToast('Unable to copy text');
+        }
+        document.body.removeChild(textarea);
+      };
+
+      // 8. One-Click Large-Screen Certificate Lightbox Modal
+      const certificateModal = document.getElementById('certificateModal');
+      const closeCertificateBtn = document.getElementById('closeCertificateBtn');
+
+      window.openCertificateModal = function() {
+        if (!certificateModal) return;
+        certificateModal.classList.remove('hidden');
+        certificateModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeCertificateModal = function() {
+        if (!certificateModal) return;
+        certificateModal.classList.add('hidden');
+        certificateModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      window.printCertificate = function() {
+        document.body.classList.add('printing-cert');
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-cert');
+        }, 500);
+      };
+
+      if (closeCertificateBtn) {
+        closeCertificateBtn.addEventListener('click', window.closeCertificateModal);
+      }
+      if (certificateModal) {
+        certificateModal.addEventListener('click', (e) => {
+          if (e.target === certificateModal) {
+            window.closeCertificateModal();
+          }
+        });
+      }
+
+      // 9. Printable Resume Modal Controls
+      const resumeModal = document.getElementById('resumeModal');
+      const openResumeBtn = document.getElementById('openResumeBtn');
+      const openResumeCardBtn = document.getElementById('openResumeCardBtn');
+      const closeResumeBtn = document.getElementById('closeResumeBtn');
+
+      function openResumeModal() {
+        if (!resumeModal) return;
+        resumeModal.classList.remove('hidden');
+        resumeModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeResumeModal() {
+        if (!resumeModal) return;
+        resumeModal.classList.add('hidden');
+        resumeModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      window.printResume = function() {
+        document.body.classList.add('printing-resume');
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-resume');
+        }, 500);
+      };
+
+      if (openResumeBtn) openResumeBtn.addEventListener('click', openResumeModal);
+      if (openResumeCardBtn) openResumeCardBtn.addEventListener('click', openResumeModal);
+      if (closeResumeBtn) closeResumeBtn.addEventListener('click', closeResumeModal);
+      if (resumeModal) {
+        resumeModal.addEventListener('click', (e) => {
+          if (e.target === resumeModal) closeResumeModal();
+        });
+      }
+
+      // Escape key closes active modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeCertificateModal();
+          closeResumeModal();
+        }
+      });
+
+      // 10. Interactive Student Management System Demo Logic
+      const initialStudents = [
+        { id: 'CS-101', name: 'Ali Raza', marks: 88 },
+        { id: 'CS-102', name: 'Ayesha Khan', marks: 92 },
+        { id: 'CS-103', name: 'Usman Tariq', marks: 80 }
+      ];
+      let studentRecords = initialStudents.map((s) => ({ ...s }));
+      let editingIndex = -1;
+
+      const smsRecordsBody = document.getElementById('smsRecordsBody');
+      const avgMarksBadge = document.getElementById('avgMarksBadge');
+      const smsTotalCount = document.getElementById('smsTotalCount');
+      const smsDemoForm = document.getElementById('smsDemoForm');
+      const smsRollInput = document.getElementById('smsRollInput');
+      const smsNameInput = document.getElementById('smsNameInput');
+      const smsMarksInput = document.getElementById('smsMarksInput');
+      const smsSubmitBtn = document.getElementById('smsSubmitBtn');
+      const smsResetBtn = document.getElementById('smsResetBtn');
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderStudentRecords() {
+        if (!smsRecordsBody) return;
+        smsRecordsBody.innerHTML = '';
+
+        if (studentRecords.length === 0) {
+          smsRecordsBody.innerHTML = `
+            <tr>
+              <td colspan="4" class="py-4 text-center text-slate-500 font-code text-xs">
+                No student records found. Add a student above.
+              </td>
+            </tr>
+          `;
+          if (avgMarksBadge) avgMarksBadge.textContent = 'Avg: 0.0%';
+          if (smsTotalCount) smsTotalCount.textContent = 'Total Records: 0';
+          return;
+        }
+
+        let totalMarks = 0;
+        studentRecords.forEach((student, index) => {
+          totalMarks += Number(student.marks);
+          const row = document.createElement('tr');
+          row.className = 'hover:bg-white/[0.02] transition-colors';
+          row.innerHTML = `
+            <td class="py-2.5 px-2 font-code text-blue-200">${escapeHTML(student.id)}</td>
+            <td class="py-2.5 px-2 font-medium text-white">${escapeHTML(student.name)}</td>
+            <td class="py-2.5 px-2 font-code">${Number(student.marks)}%</td>
+            <td class="py-2.5 px-2 text-right space-x-2">
+              <button type="button" onclick="editStudent(${index})" class="font-code text-[11px] text-slate-400 hover:text-blue-200 cursor-pointer">Edit</button>
+              <button type="button" onclick="deleteStudent(${index})" class="font-code text-[11px] text-slate-400 hover:text-rose-300 cursor-pointer">Del</button>
+            </td>
+          `;
+          smsRecordsBody.appendChild(row);
+        });
+
+        const average = (totalMarks / studentRecords.length).toFixed(1);
+        if (avgMarksBadge) avgMarksBadge.textContent = `Avg: ${average}%`;
+        if (smsTotalCount) smsTotalCount.textContent = `Total Records: ${studentRecords.length}`;
+      }
+
+      window.editStudent = function(index) {
+        const student = studentRecords[index];
+        if (!student || !smsRollInput || !smsNameInput || !smsMarksInput || !smsSubmitBtn) return;
+        smsRollInput.value = student.id;
+        smsNameInput.value = student.name;
+        smsMarksInput.value = student.marks;
+        editingIndex = index;
+        smsSubmitBtn.textContent = 'Save';
+      };
+
+      window.deleteStudent = function(index) {
+        const removed = studentRecords.splice(index, 1)[0];
+        if (editingIndex === index) {
+          editingIndex = -1;
+          if (smsDemoForm) smsDemoForm.reset();
+          if (smsSubmitBtn) smsSubmitBtn.textContent = '+ Add';
+        }
+        renderStudentRecords();
+        if (removed) {
+          window.showToast(`Deleted record: ${removed.name}`);
+        }
+      };
+
+      if (smsResetBtn) {
+        smsResetBtn.addEventListener('click', () => {
+          studentRecords = initialStudents.map((s) => ({ ...s }));
+          editingIndex = -1;
+          if (smsDemoForm) smsDemoForm.reset();
+          if (smsSubmitBtn) smsSubmitBtn.textContent = '+ Add';
+          renderStudentRecords();
+          window.showToast('Student records reset to default');
+        });
+      }
+
+      if (smsDemoForm) {
+        smsDemoForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = smsRollInput.value.trim();
+          const name = smsNameInput.value.trim();
+          const marks = Math.min(100, Math.max(0, Number(smsMarksInput.value)));
+
+          if (!id || !name || Number.isNaN(marks)) return;
+
+          if (editingIndex > -1) {
+            studentRecords[editingIndex] = { id, name, marks };
+            editingIndex = -1;
+            if (smsSubmitBtn) smsSubmitBtn.textContent = '+ Add';
+            window.showToast(`Updated student: ${name}`);
+          } else {
+            studentRecords.push({ id, name, marks });
+            window.showToast(`Added student: ${name}`);
+          }
+
+          smsDemoForm.reset();
+          renderStudentRecords();
+        });
+      }
+
+      renderStudentRecords();
+
+      // 11. Contact Form Submission Handler
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const senderInput = document.getElementById('senderName');
+          const senderName = senderInput ? senderInput.value.trim() : 'Friend';
+          window.showToast(`Thank you, ${senderName}! Your message has been prepared for Waqar.`);
+          e.target.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
